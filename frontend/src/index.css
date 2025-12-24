@@ -1,3 +1,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari */
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.category-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE/Edge */
+}
+
+.category-scroll::-webkit-scrollbar {
+  height: 0px;                 /* Chrome/Safari */
+}
+
+.category-scroll {
+  display: flex;
+  align-items: center;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE/Edge */
+
+  -webkit-overflow-scrolling: touch; /* iOS / trackpad */
+}
+
+.category-scroll::-webkit-scrollbar {
+  height: 0;                   /* Chrome / Safari */
+}

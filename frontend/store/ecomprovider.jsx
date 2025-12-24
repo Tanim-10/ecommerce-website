@@ -229,10 +229,10 @@ export const EcommProvider = ({ children }) => {
   };
 
   /* ---------- PRODUCT VIEW ---------- */
-  const handleProductClick = (productId) => {
-    const product = products.find((p) => p._id === productId);
-    setSelectedProduct(product);
-  };
+
+const handleProductClick = (productId) => {
+  navigate(`/home/product/${productId}`);
+};
 
   const setSearchQuery = (query) => {
     if (!query) {

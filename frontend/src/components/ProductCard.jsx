@@ -1,6 +1,6 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar, faCartPlus, faHeart } from "@fortawesome/free-solid-svg-icons";
+import { faCartShopping, faHeart } from "@fortawesome/free-solid-svg-icons";
 
 const ProductCard = ({
   product,
@@ -8,76 +8,78 @@ const ProductCard = ({
   onProductClick,
   onAddToWishlist,
 }) => {
-  const renderStars = (rating) => {
-    const stars = [];
-    for (let i = 0; i < 5; i++) {
-      stars.push(
-        <FontAwesomeIcon
-          key={i}
-          icon={faStar}
-          className={i < rating ? "text-yellow-400" : "text-gray-300"}
-        />
-      );
-    }
-    return stars;
-  };
-
   return (
     <div
-      className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:shadow-xl product-card cursor-pointer"
       onClick={() => onProductClick(product._id)}
+      className="bg-white cursor-pointer transition-shadow hover:shadow-lg group"
+      style={{
+        width: "190px",
+        height: "350px",
+        borderRadius: "20px",
+        border: "1px solid #E5E7EB",
+        overflow: "hidden",
+      }}
     >
-      <div className="relative h-48 flex items-center justify-center bg-gray-50 overflow-hidden"> {/* Parent div now handles the background and fixed height */}
+      {/* Image Section */}
+      <div
+        className="relative flex items-center justify-center overflow-hidden"
+        style={{
+          height: "160px",
+          backgroundColor: "#F9FAFB",
+        }}
+      >
         <img
           src={product.image}
           alt={product.name}
-          className="max-w-full max-h-full object-contain transition-transform duration-300 ease-in-out hover:scale-110 p-4" // Removed w-full h-48, added p-4, adjusted scale
+          className="max-h-[120px] object-contain transition-transform duration-300 ease-out group-hover:scale-110"
         />
       </div>
-      <div className="p-4">
-        <h3 className="text-lg font-semibold text-gray-800 truncate mb-1">{product.name}</h3>
-        <div className="flex items-center mb-2">
-          {renderStars(product.ratings)}
-          <span className="ml-2 text-sm text-gray-500">({product.ratings}.0)</span>
+
+      {/* Content */}
+      <div className="px-4 pt-3 pb-4 flex flex-col justify-between h-[140px]">
+        <div>
+          <h3 className="text-sm font-medium text-gray-900 leading-tight line-clamp-2">
+            {product.name}
+          </h3>
+          <p className="text-xs text-gray-500 mt-1">
+            {product.category}
+          </p>
         </div>
 
-        {/* Stock */}
-        <div className="text-sm text-gray-500 mb-1">
-          {product.stock > 0 ? "In Stock" : "Out of Stock"}
-        </div>
+        {/* Price + Actions */}
+        <div className="flex items-center justify-between mt-3">
+          <div>
+            <p className="text-lg font-semibold text-blue-600">
+              ₹{product.price.toFixed(2)}
+            </p>
+            <p className="text-xs text-gray-400">(exc. GST)</p>
+          </div>
 
-        {/* Price and MRP */}
-        <div className="flex items-center mb-2">
-          <span className="text-xl font-bold text-indigo-600 mr-2">
-            ₹{product.price.toFixed(2)}
-          </span>
-          {product.mrp && (
-            <span className="text-sm text-gray-400 line-through">₹{product.mrp.toFixed(2)}</span>
-          )}
-        </div>
+          <div className="flex items-center gap-2">
+            {/* Wishlist */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onAddToWishlist(product._id);
+              }}
+              className="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center hover:bg-red-600 transition"
+              aria-label="Add to wishlist"
+            >
+              <FontAwesomeIcon icon={faHeart} className="text-white text-sm" />
+            </button>
 
-        {/* Action buttons */}
-        <div className="flex justify-end space-x-2">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onAddToWishlist(product._id);
-            }}
-            className="bg-red-100 text-red-600 p-2 rounded-full hover:bg-red-200 transition-colors"
-            aria-label="Add to wishlist"
-          >
-            <FontAwesomeIcon icon={faHeart} />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onAddToCart(product._id);
-            }}
-            className="bg-indigo-100 text-indigo-600 p-2 rounded-full hover:bg-indigo-200 transition-colors"
-            aria-label="Add to cart"
-          >
-            <FontAwesomeIcon icon={faCartPlus} />
-          </button>
+            {/* Cart */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onAddToCart(product._id);
+              }}
+              className="bg-blue-600 text-white w-8 h-8 rounded-lg flex items-center justify-center hover:bg-blue-700 transition"
+              aria-label="Add to cart"
+            >
+              <FontAwesomeIcon icon={faCartShopping} className="text-sm" />
+            </button>
+          </div>
         </div>
       </div>
     </div>

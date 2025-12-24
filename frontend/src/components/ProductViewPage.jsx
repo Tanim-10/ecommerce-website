@@ -1,169 +1,142 @@
-import React from "react";
+import React, { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { useContext } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faStar,
-  faStarHalfAlt,
   faCartPlus,
   faHeart,
+  faArrowLeft,
 } from "@fortawesome/free-solid-svg-icons";
+import { EcommContext } from "../../store/ecomprovider";
 
-const ProductViewPage = ({ product, onClose, onAddToCart, addToWishlist }) => {
-  const renderStars = (rating) => {
-    const stars = [];
-    for (let i = 1; i <= 5; i++) {
-      if (i <= rating) {
-        stars.push(
-          <FontAwesomeIcon key={i} icon={faStar} className="text-yellow-400" />
-        );
-      } else if (i - 0.5 === rating) {
-        stars.push(
-          <FontAwesomeIcon
-            key={i}
-            icon={faStarHalfAlt}
-            className="text-yellow-400"
-          />
-        );
-      } else {
-        stars.push(
-          <FontAwesomeIcon key={i} icon={faStar} className="text-gray-300" />
-        );
-      }
-    }
-    return stars;
-  };
+const ProductViewPage = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { products, addToCart, addToWishlist } = useContext(EcommContext);
 
-  // ✨ New, safer function to render the description
-  const renderDescription = () => {
-    // First, make sure the description is a valid string
-    if (
-      typeof product.description !== "string" ||
-      !product.description.trim()
-    ) {
-      return null; // If not, render nothing
-    }
+  const product = products.find((p) => p._id === id);
+  const [qty, setQty] = useState(1);
 
-    // Split the description by periods OR newlines for more flexibility
-    const points = product.description
-      .split(/[.\n]/) // Use a regular expression to split by . or \n
-      .map((point) => point.trim()) // Clean up whitespace
-      .filter((point) => point.length > 0); // Remove any empty lines
-
-    // If there's only one point, show it as a paragraph (no single bullet)
-    if (points.length <= 1) {
-      return <p className="text-gray-700 mb-6">{product.description}</p>;
-    }
-
-    // Otherwise, render the list
+  if (!product) {
     return (
-      <ul className="list-disc list-inside text-gray-700 mb-6 space-y-2">
-        {points.map((point, index) => (
-          <li key={index}>{point}</li>
-        ))}
-      </ul>
+      <div className="min-h-screen flex items-center justify-center text-gray-600">
+        Product not found
+      </div>
     );
-  };
+  }
+
+  const quickDetails = product.description
+    ? product.description
+        .split(/[.\n]/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .slice(0, 6)
+    : [];
 
   return (
-    <div
-      className="fixed inset-0 bg-gray-600 bg-opacity-75 flex items-center justify-center z-50 p-4"
-      style={{ userSelect: "none" }}
-      onClick={onClose}
-    >
-      <div className="bg-white rounded-lg shadow-xl p-8 max-w-4xl w-full relative overflow-y-auto max-h-full">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-gray-800 transition-colors"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M6 18L18 6M6 6l12 12"
-            ></path>
-          </svg>
-        </button>
+    <div className="bg-white min-h-screen px-6 md:px-16 py-10">
+      {/* Back */}
+      <button
+        onClick={() => navigate(-1)}
+        className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-6"
+      >
+        <FontAwesomeIcon icon={faArrowLeft} />
+        Back
+      </button>
 
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* Product Image */}
-          <div className="md:w-1/2 flex justify-center items-center">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-full h-auto object-cover rounded-lg shadow-md"
-            />
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-14">
+        {/* LEFT: Image */}
+        <div className="flex justify-center items-start">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full max-w-lg object-contain"
+          />
+        </div>
+
+        {/* RIGHT: Details */}
+        <div>
+          {/* Badge */}
+          <span className="inline-block bg-orange-500 text-white text-xs font-semibold px-2 py-1 rounded-full mb-3">
+            HOT
+          </span>
+
+          {/* Title */}
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            {product.name}
+          </h1>
+
+          {/* Quick details */}
+          {quickDetails.length > 0 && (
+            <div className="mb-6">
+              <p className="text-sm font-semibold text-gray-700 mb-2">
+                Quick details
+              </p>
+              <ul className="list-decimal list-inside text-gray-600 text-sm space-y-1">
+                {quickDetails.map((point, i) => (
+                  <li key={i}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Price */}
+          <div className="mb-6">
+            <p className="text-3xl font-bold text-blue-600">
+              ₹{product.price.toFixed(2)}
+            </p>
+            <p className="text-sm text-gray-500">(exc. GST)</p>
           </div>
 
-          {/* Product Details */}
-          <div className="md:w-1/2 flex flex-col justify-center">
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">
-              {product.name}
-            </h1>
-            <p className="text-gray-500 text-lg mb-4">{product.category}</p>
-
-            {/* Rating */}
-            <div className="flex items-center mb-4">
-              <div className="flex text-lg">{renderStars(product.ratings)}</div>
-              <span className="ml-2 text-gray-600">({product.ratings}.0)</span>
+          {/* Quantity */}
+          <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center border rounded-lg overflow-hidden">
+              <button
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+                className="px-4 py-2 text-lg"
+              >
+                −
+              </button>
+              <span className="px-4 py-2">{qty}</span>
+              <button
+                onClick={() => setQty((q) => q + 1)}
+                className="px-4 py-2 text-lg"
+              >
+                +
+              </button>
             </div>
+          </div>
 
-            {/* Stock */}
-            <div
-              className={`text-sm mb-2 ${
-                product.stock > 0
-                  ? "text-green-800 font-semibold"
-                  : "text-red-500 font-semibold"
-              }`}
+          {/* 🔹 50% + 50% ACTION BUTTONS */}
+          <div className="flex gap-4 mb-4">
+            <button
+              onClick={() => addToCart(product._id, qty)}
+              className="w-1/2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2"
             >
-              {product.stock > 0 ? `In Stock` : "Out of Stock"}
-            </div>
+              <FontAwesomeIcon icon={faCartPlus} />
+              Add to Cart
+            </button>
 
-            {/* Price, MRP & Discount */}
-            <div className="flex items-center mb-4 space-x-4">
-              <p className="text-4xl font-extrabold text-indigo-600">
-                ₹{product.price.toFixed(2)}
-              </p>
-              {product.mrp && product.mrp > product.price && (
-                <>
-                  <p className="text-gray-400 text-lg line-through">
-                    ₹{product.mrp.toFixed(2)}
-                  </p>
-                  <p className="text-green-600 font-semibold text-lg">
-                    {Math.round(
-                      ((product.mrp - product.price) / product.mrp) * 100
-                    )}
-                    % off
-                  </p>
-                </>
-              )}
-            </div>
+            <button
+              className="w-1/2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg"
+            >
+              Buy Now
+            </button>
+          </div>
 
-            {/* ✨ Call the new, safer function here */}
-            {renderDescription()}
+          {/* Wishlist */}
+          <button
+            onClick={() => addToWishlist(product._id)}
+            className="flex items-center gap-2 text-sm text-gray-600 hover:text-red-600"
+          >
+            <FontAwesomeIcon icon={faHeart} />
+            Add to wishlist
+          </button>
 
-            <div className="flex space-x-4">
-              <button
-                onClick={() => onAddToCart(product._id)}
-                className="flex-1 bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-indigo-700 transition-colors flex items-center justify-center space-x-2"
-                disabled={product.stock === 0}
-              >
-                <FontAwesomeIcon icon={faCartPlus} />
-                <span>Add to Cart</span>
-              </button>
-              <button
-                onClick={() => addToWishlist(product._id)}
-                className="flex-1 bg-red-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-red-700 transition-colors flex items-center justify-center space-x-2"
-              >
-                <FontAwesomeIcon icon={faHeart} />
-                <span>Add to Wishlist</span>
-              </button>
-            </div>
+          {/* Payment */}
+          <div className="mt-6 text-sm text-gray-500">
+            Payment Methods:{" "}
+            <span className="font-semibold text-blue-600">Razorpay</span>
           </div>
         </div>
       </div>

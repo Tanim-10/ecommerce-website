@@ -13,6 +13,7 @@ import AccountPage from "./components/AccountPage";
 import AddProduct from "./components/addproduct";
 import ComingSoonPage from "./components/ComingSoonPage";
 import MyOrdersPage from "./components/Myorders";
+import ProductViewPage from "./components/ProductViewPage";
 
 import App from "./App";
 import Wishlist from "./components/wishlistpage";
@@ -64,6 +65,10 @@ export const routes = [
         path: "my-addresses",
         element: <AddressBook />,
       },
+      {
+        path: "product/:id",
+        element: <ProductViewPage />,
+      },
     ],
   },
   {
@@ -78,7 +83,7 @@ export const routes = [
     path: "faq",
     element: <FAQPage />,
   },
-   {
+  {
     path: "contact",
     element: <ContactUsPage />,
   },

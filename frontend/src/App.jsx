@@ -85,14 +85,14 @@ const AppContent = () => {
             />
           )}
 
-          {selectedProduct && (
+          {/* {selectedProduct && (
             <ProductViewPage
               product={selectedProduct}
               onClose={() => setSelectedProduct(null)}
               onAddToCart={addToCart}
               addToWishlist={addToWishlist}
             />
-          )}
+          )} */}
 
           <CategorySidebar
             isOpen={isSidebarOpen}

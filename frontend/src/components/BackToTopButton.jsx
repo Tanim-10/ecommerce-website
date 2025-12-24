@@ -11,7 +11,7 @@ const BackToTopButton = ({ isScrolled }) => {
 
   return (
     <button
-      className={`fixed bottom-6 right-6 bg-indigo-600 text-white p-3 rounded-full shadow-lg hover:bg-indigo-700 transition ${isScrolled ? '' : 'hidden'}`}
+      className={`fixed bottom-6 right-6 bg-blue-500 text-white p-3 rounded-full shadow-lg hover:bg-blue-600 transition ${isScrolled ? '' : 'hidden'}`}
       onClick={scrollToTop}
     >
       <FontAwesomeIcon icon={faArrowUp} />
