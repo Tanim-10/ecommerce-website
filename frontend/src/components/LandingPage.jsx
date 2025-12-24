@@ -41,9 +41,9 @@ const LandingPage = () => {
     },
     {
       icon: faComments,
-      title: "Ideas & Feedback Hub",
+      title: "Resource and Ideas Hub ",
       description:
-        "Connect with a community of innovators. Share your projects, get feedback, and find inspiration.",
+        "A knowledge-sharing hub filled with innovative ideas, project inspirations, research insights, and community discussions to spark creativity.",
       onClick: () => navigate("/coming-soon"),
     },
   ];
@@ -98,7 +98,7 @@ const LandingPage = () => {
               {features.map((feature, index) => (
                 <div
                   key={index}
-                  className="bg-white bg-opacity-10 backdrop-blur-md rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105 cursor-pointer"
+                  className="bg-white bg-opacity-10 backdrop-blur-md rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105 cursor-pointer sections"
                   onClick={feature.onClick}
                 >
                   <div className="text-indigo-300 mb-4">
